@@ -1,196 +1,95 @@
-<p align="center">
-  <img src="docs/branding/obsidian-banner.svg" alt="VANGUARD — Unified SME security monitoring" width="100%"/>
+﻿<p align="center">
+  <img src="assets/branding/banner.svg" alt="VANGUARD SME SUITE â€” ATTACK-SURFACE MONITORING" width="100%"/>
 </p>
 
-# 🛡️ Vanguard SME Security Suite
-
-**Unified Cybersecurity & Threat Detection Dashboard for Small and Medium Enterprises**
-
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
-[![Next.js](https://img.shields.io/badge/frontend-Next.js%2014-black.svg)](https://nextjs.org/)
-[![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E.svg)](https://scikit-learn.org/)
-
----
-
-<!-- portfolio-project-index -->
-## Engineering at a glance
-
-*SME security · Unified scanning · Explainable decisions*
-
-| Scan | Analyze | Monitor |
-| :--- | :--- | :--- |
-| Collect threat signals across supported security tools. [Source](backend) | Use rules and machine-learning classifiers for risk assessment. [Source](backend) | Bring findings into a unified dashboard. [Source](frontend) |
-
-**Explore the repository**
-
-[Backend architecture](backend/docs/ARCHITECTURE.md) · [Frontend architecture](frontend/docs/ARCHITECTURE.md) · [Interface design](frontend/docs/DESIGN.md) · [Container setup](docker-compose.yml)
-
-**Verification and scope:** The [backend changelog](backend/docs/CHANGELOG.md) and [frontend changelog](frontend/docs/CHANGELOG.md) document implementation history. Live malware scanning requires current ClamAV signatures.
+<p align="center">
+  <a href="#problem-statement">Problem</a> Â·
+  <a href="#proposed-solution">Solution</a> Â·
+  <a href="#core-capabilities">Capabilities</a> Â·
+  <a href="#system-architecture">Architecture</a> Â·
+  <a href="#installation">Installation</a> Â·
+  <a href="#testing--evaluation">Testing</a> Â·
+  <a href="#security-considerations">Security</a>
+</p>
 
 ---
 
-## 📌 Overview
+**VANGUARD SME SUITE** â€” Unified FastAPI + Next.js security console aggregating 5 threat scanners.
 
-**Vanguard** is a unified cybersecurity dashboard designed to simplify attack-surface monitoring for Small and Medium Enterprises (SMEs). Built as a full-stack monorepo with FastAPI and Next.js, it aggregates five distinct threat-detection tools into a single authenticated console.
 
-Rather than reporting isolated events, Vanguard pairs traditional heuristic scanning rules with machine learning classifiers (Random Forest, Gradient Boosting, and Isolation Forest) to predict threats, explain findings, and map incidents to the **MITRE ATT&CK** matrix.
+## Problem Statement
+
+Small and medium enterprises lack unified visibility across email phishing, payment fraud, exposed ports, malware uploads, and malicious URLs.
+
+## Proposed Solution
+
+Vanguard aggregates 5 scanning engines into a single authenticated Next.js + FastAPI console, pairing deterministic rules with tree-based ML classifiers and MITRE ATT&CK tagging.
 
 ---
 
-## 🏗️ Architecture & ML Pipeline
+## Core Capabilities
+
+- 5 integrated scanners: Email Phishing (SPF/DKIM/DMARC + RF), UPI Fraud (GB), Network Anomaly (IsolationForest), File Scanner, and URL Reputation
+- Explainable `ResultCard` separating heuristic findings from ML probabilities and feature importances
+- Dynamic security posture score and MITRE ATT&CK technique correlation
+
+---
+
+## System Architecture
+
+<p align="center">
+  <img src="docs/architecture/system-architecture.svg" alt="VANGUARD SME SUITE System Architecture" width="100%"/>
+</p>
 
 ```mermaid
-flowchart TB
-    subgraph Client["Next.js Frontend (Port 3000)"]
-        UI[Dashboard / Scanning Tools / ResultCard UI]
-    end
-
-    subgraph Backend["FastAPI Backend (Port 8000)"]
-        API[API Endpoints /api/scan/* & /api/ml]
-        FE[Feature Extraction Engine]
-        
-        subgraph Models["Scikit-Learn ML Models"]
-            RF[Random Forest - Phishing Classifier]
-            GB[Gradient Boosting - UPI Fraud Scorer]
-            IF[Isolation Forest - Network Anomaly Detector]
-        end
-
-        subgraph Heuristics["Rule Engines & Threat Feeds"]
-            Rules[SPF/DKIM/DMARC & Lexical Rules]
-            AV[ClamAV Malware & VirusTotal Integration]
-        end
-    end
-
-    UI --> API
-    API --> FE
-    FE --> Models & Heuristics
+flowchart LR
+  Next[Next.js 14 Console] --> API[FastAPI RBAC & API]
+  API --> Rules[SPF/DKIM/DMARC & ClamAV]
+  API --> ML[RF + GradientBoosting + IsoForest]
+  Rules & ML --> MITRE[MITRE ATT&CK Posture]
 ```
 
 ---
 
-## 🤖 Machine Learning Model Architecture
+## Technology Stack
 
-| Threat Vector | Algorithm | Model Task | Output Metric | Explainability Mechanism |
-|---|---|---|---|---|
-| **Email Phishing** | `RandomForestClassifier` | Phishing Detection | Probability (0–100%) | Tree-split `feature_importances_` |
-| **UPI Payment Fraud** | `GradientBoostingClassifier` | UPI Fraud Detection | Probability (0–100%) | Boosted `feature_importances_` |
-| **Network Anomaly** | `IsolationForest` | Anomaly Detection | Anomaly Score (0–100%) | Ranked Contributing Signals & Indicators |
+TypeScript, Next.js 14, Python 3.12, FastAPI, Scikit-Learn, SQLAlchemy, Docker
 
 ---
 
-## 🛡️ Key Features & Detection Modules
-
-### 1. Threat Detection Engines
-- **Email Phishing Analyzer**: Parses SPF, DKIM, DMARC, and lookalike domain headers, evaluated by a **Random Forest** model.
-- **UPI Fraud Verifier**: Validates VPA syntax, flags brand keyword spoofing, and calculates entropy via **Gradient Boosting**.
-- **Network Anomaly Scanner**: Port scanner with safe fallback, evaluated by an **Isolation Forest** anomaly detector.
-- **Malware & File Scanner**: Scans file uploads against malware signature patterns.
-- **URL Reputation Scanner**: Cross-references suspicious URLs against threat intelligence APIs.
-
-### 2. Explainable UX (ResultCard)
-- Clear separation between **Heuristic Rule Results** and **ML Model Probabilities**.
-- Feature importance visualization displaying why a specific model flagged an asset.
-- Built-in AI assistant explaining technical findings in plain language for non-technical business owners.
-
-### 3. Incident Correlation & Posture Monitoring
-- **Dynamic Posture Score**: Aggregated health rating based on historical scan telemetry.
-- **MITRE ATT&CK Mapping**: High-severity threats are auto-tagged with MITRE tactics and techniques.
-
----
-
-## 🚀 Quickstart
-
-### Prerequisites
-- Python 3.12+
-- Node.js 18+
-
-### 1. Backend Setup
+## Installation
 
 ```bash
-# Navigate to backend
-cd backend
-
-# Create and activate virtual environment
-python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Launch FastAPI backend (loads & trains ML models at startup)
+git clone https://github.com/nayefsiddique-eng/Vanguard-SME-Security-Suite.git
+cd Vanguard-SME-Security-Suite/backend && pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
+# Frontend: cd ../frontend && npm install && npm run dev
 ```
-*API documentation available at `http://localhost:8000/docs`.*
 
-### 2. Frontend Setup
+See [`.env.example`](backend/.env.example) for required environment variables and [`CONTRIBUTING.md`](CONTRIBUTING.md) for development guidelines.
 
-```bash
-# Navigate to frontend
-cd frontend
+## API & Interactive Documentation
 
-# Install Node dependencies
-npm install
-
-# Start Next.js development server
-npm run dev
-```
-*Access web interface at `http://localhost:3000`.*
+When running locally, interactive OpenAPI / Swagger documentation is served at `http://127.0.0.1:8000/docs`.
 
 ---
 
-## 🧪 Testing
+## Testing & Evaluation
 
-Run backend tests verifying ML model initialization, scanner endpoints, and authentication:
-
-```bash
-pytest backend/test_main.py -v
-```
+- **Integration Suite:** `cd backend && python -m pytest -q test_main.py` using disposable SQLite storage and deterministic demo scan profiles.
 
 ---
 
-## 📁 Repository Structure
+## Security Considerations
 
-```
-Vanguard-SME-Security-Suite/
-├── backend/
-│   ├── app/
-│   │   ├── api/             # FastAPI routes for scanning & ML endpoints
-│   │   ├── core/            # Config, security, & database settings
-│   │   ├── ml/              # Scikit-learn model definitions & feature extractors
-│   │   └── services/        # Scanning engine logic (Phishing, UPI, Network)
-│   ├── test_main.py         # Pytest integration test suite
-│   └── requirements.txt
-├── frontend/
-│   ├── src/                 # Next.js pages, components, & ResultCard UI
-│   ├── public/
-│   └── package.json
-└── README.md
-```
+Live network scans only accept IPv4 targets explicitly listed in `APPROVED_NETWORK_TARGETS` (empty by default). File uploads are capped at 10 MiB.
 
-### Local tests and live scan configuration
+See [`SECURITY.md`](SECURITY.md) for vulnerability reporting and disclosure practices.
 
-From `backend/`, run `python -m pip install -r requirements-dev.txt` and
-`python -m pytest -q test_main.py`. Tests use disposable SQLite storage and a
-deterministic network scan demo profile.
+## Known Limitations
 
-Live network scans accept only IPv4 addresses listed in the backend's
-`APPROVED_NETWORK_TARGETS` environment variable. Leave the list empty for
-demo-only operation. The file scanner accepts files up to 10 MiB. Configure a
-request-body limit at the ingress as well to bound multipart parsing.
+Live malware scanning requires a local ClamAV signature database at `/var/lib/clamav`.
 
-### Container configuration
+## Roadmap
 
-The backend image runs as a non-root user and checks `GET /health`. Supply
-`DATABASE_URL` and a random `SECRET_KEY`. A local SQLite container can use
-`sqlite:////data/vanguard.db`. Mount persistent storage at `/data` if needed.
-
-For local PostgreSQL with Compose, set `VANGUARD_POSTGRES_PASSWORD`,
-`VANGUARD_DATABASE_URL` for the `db` service, and `VANGUARD_SECRET_KEY`.
-The connection URL must use the same database password with URL encoding when
-needed. The API port binds to loopback. PostgreSQL stays on the Compose network.
-Provide a current ClamAV signature database at `/var/lib/clamav` for live
-malware scanning. Missing signatures or scanner failures return an error.
+- Scheduled recurring attack-surface posture snapshots
