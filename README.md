@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/branding/obsidian-banner.svg" alt="VANGUARD — Unified SME security monitoring" width="100%"/>
+</p>
+
 # 🛡️ Vanguard SME Security Suite
 
 **Unified Cybersecurity & Threat Detection Dashboard for Small and Medium Enterprises**
