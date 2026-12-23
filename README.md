@@ -1,20 +1,18 @@
-﻿<p align="center">
-  <img src="assets/branding/banner.svg" alt="VANGUARD SME SUITE â€” ATTACK-SURFACE MONITORING" width="100%"/>
+<p align="center">
+  <img src="assets/branding/banner.svg" alt="VANGUARD SME SUITE — ATTACK-SURFACE MONITORING" width="100%"/>
 </p>
 
 <p align="center">
-  <a href="#problem-statement">Problem</a> Â·
-  <a href="#proposed-solution">Solution</a> Â·
-  <a href="#core-capabilities">Capabilities</a> Â·
-  <a href="#system-architecture">Architecture</a> Â·
-  <a href="#installation">Installation</a> Â·
-  <a href="#testing--evaluation">Testing</a> Â·
-  <a href="#security-considerations">Security</a>
+  <a href="#system-architecture-overview">Overview</a> ·
+  <a href="#system-architecture-overview">Architecture</a> ·
+  <a href="#testing">Benchmarks</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#security-contribution-governance">Security</a>
 </p>
 
 ---
 
-**VANGUARD SME SUITE** â€” Unified FastAPI + Next.js security console aggregating 5 threat scanners.
+**VANGUARD SME SUITE** — Unified FastAPI + Next.js security console aggregating 5 threat scanners.
 
 
 ## Problem Statement
@@ -35,6 +33,22 @@ Vanguard aggregates 5 scanning engines into a single authenticated Next.js + Fas
 
 ---
 
+
+## Working Product Showcase
+
+<p align="center">
+  <img src="assets/demos/demo.gif" alt="VANGUARD SME SUITE Live Demonstration" width="92%"/>
+</p>
+
+| Authenticated Dashboard | ML Threat Predictor |
+| :---: | :---: |
+| ![Overview](assets/screenshots/overview.png) | ![ML Predictor](assets/screenshots/ml-predictor.png) |
+
+| Mobile Responsive View |
+| :---: |
+| ![Mobile](assets/screenshots/mobile.png) |
+
+---
 ## System Architecture Overview
 
 <p align="center">
