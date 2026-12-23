@@ -10,7 +10,23 @@
 [![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/frontend-Next.js%2014-black.svg)](https://nextjs.org/)
 [![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E.svg)](https://scikit-learn.org/)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)](LICENSE)
+
+---
+
+<!-- portfolio-project-index -->
+## Engineering at a glance
+
+*SME security · Unified scanning · Explainable decisions*
+
+| Scan | Analyze | Monitor |
+| :--- | :--- | :--- |
+| Collect threat signals across supported security tools. [Source](backend) | Use rules and machine-learning classifiers for risk assessment. [Source](backend) | Bring findings into a unified dashboard. [Source](frontend) |
+
+**Explore the repository**
+
+[Backend architecture](backend/docs/ARCHITECTURE.md) · [Frontend architecture](frontend/docs/ARCHITECTURE.md) · [Interface design](frontend/docs/DESIGN.md) · [Container setup](docker-compose.yml)
+
+**Verification and scope:** The [backend changelog](backend/docs/CHANGELOG.md) and [frontend changelog](frontend/docs/CHANGELOG.md) document implementation history. Live malware scanning requires current ClamAV signatures.
 
 ---
 
